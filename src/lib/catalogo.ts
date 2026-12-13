@@ -76,26 +76,7 @@ export type Ejercicio = {
 
 // CATALOGO DE EJERCICIOS
 export const CATALOGO: Ejercicio[] = [
-  {
-    id: "sentadilla",
-    nombre: "Sentadilla",
-    musculoPrincipal: "cuadriceps",
-    musculosSecundarios: ["gluteos", "aductores"],
-    lugares: ["casa", "gym"],
-    tipo: "fuerza",
-    series: 3,
-    repeticiones: "12",
-    pasos: [
-      "Pies a la anchura de los hombros, puntas ligeramente hacia afuera.",
-      "Baja como si te sentaras en una silla, con el pecho arriba.",
-      "Baja hasta que los muslos queden paralelos al piso.",
-      "Empuja con los talones para subir.",
-    ],
-    erroresComunes: [
-      "Levantar los talones",
-      "Juntar las rodillas hacia adentro",
-    ],
-  },
+  // EJERCICIOS DE PECHO
   {
     id: "lagartijas",
     nombre: "Lagartijas",
@@ -133,6 +114,28 @@ export const CATALOGO: Ejercicio[] = [
       "Levantar la cadera del banco",
     ],
   },
+  // EJERCICIOS DE CUADRICEPS
+  {
+    id: "sentadilla",
+    nombre: "Sentadilla",
+    musculoPrincipal: "cuadriceps",
+    musculosSecundarios: ["gluteos", "aductores"],
+    lugares: ["casa", "gym"],
+    tipo: "fuerza",
+    series: 3,
+    repeticiones: "12",
+    pasos: [
+      "Pies a la anchura de los hombros, puntas ligeramente hacia afuera.",
+      "Baja como si te sentaras en una silla, con el pecho arriba.",
+      "Baja hasta que los muslos queden paralelos al piso.",
+      "Empuja con los talones para subir.",
+    ],
+    erroresComunes: [
+      "Levantar los talones",
+      "Juntar las rodillas hacia adentro",
+    ],
+  },
+  // EJERCICIO DE PANTORRILLAS
   {
     id: "elevacion-talones",
     nombre: "Elevación de talones",
@@ -150,3 +153,35 @@ export const CATALOGO: Ejercicio[] = [
     erroresComunes: ["Hacerlo muy rápido", "Doblar las rodillas"],
   },
 ];
+
+// Ejercicios de esos musculos que se pueden hacer en ese lugar
+export function filtrarEjercicios(
+  lugar: Lugar,
+  musculos: Musculo[],
+): Ejercicio[] {
+  return CATALOGO.filter(
+    (e) => e.lugares.includes(lugar) && musculos.includes(e.musculoPrincipal),
+  );
+}
+
+const MAXIMO_POR_SESION = 8;
+
+// Cuantos ejercicios se recomiendan segun el musculo elegido
+export function recomendacion(musculos: Musculo[]) {
+  let min = 0;
+  let max = 0;
+  for (const m of musculos) {
+    if (MUSCULOS[m].tamanio === "grande") {
+      min += 2;
+      max += 3;
+    } else {
+      min += 1;
+      max += 2;
+    }
+  }
+
+  return {
+    min: Math.min(min, MAXIMO_POR_SESION),
+    max: Math.min(max, MAXIMO_POR_SESION),
+  };
+}
