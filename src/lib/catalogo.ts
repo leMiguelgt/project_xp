@@ -1,5 +1,6 @@
 export type Lugar = "casa" | "gym";
 
+// TIPOS DE MUSCULOS
 export type Musculo =
   | "pecho"
   | "espalda"
@@ -32,7 +33,7 @@ export const MUSCULOS: Record<
   aductores: { nombre: "Abductores", tamanio: "pequeno" },
 };
 
-// atajos
+// ATAJOS
 export const ATAJOS: { nombre: string; musculos: Musculo[] }[] = [
   {
     nombre: "Parte alta",
@@ -59,6 +60,7 @@ export const ATAJOS: { nombre: string; musculos: Musculo[] }[] = [
   },
 ];
 
+// COMO SE DEFINE TIPO DE EJERCICIO
 export type Ejercicio = {
   id: string;
   nombre: string;
@@ -71,3 +73,80 @@ export type Ejercicio = {
   pasos: string[];
   erroresComunes: string[];
 };
+
+// CATALOGO DE EJERCICIOS
+export const CATALOGO: Ejercicio[] = [
+  {
+    id: "sentadilla",
+    nombre: "Sentadilla",
+    musculoPrincipal: "cuadriceps",
+    musculosSecundarios: ["gluteos", "aductores"],
+    lugares: ["casa", "gym"],
+    tipo: "fuerza",
+    series: 3,
+    repeticiones: "12",
+    pasos: [
+      "Pies a la anchura de los hombros, puntas ligeramente hacia afuera.",
+      "Baja como si te sentaras en una silla, con el pecho arriba.",
+      "Baja hasta que los muslos queden paralelos al piso.",
+      "Empuja con los talones para subir.",
+    ],
+    erroresComunes: [
+      "Levantar los talones",
+      "Juntar las rodillas hacia adentro",
+    ],
+  },
+  {
+    id: "lagartijas",
+    nombre: "Lagartijas",
+    musculoPrincipal: "pecho",
+    musculosSecundarios: ["triceps", "hombros"],
+    lugares: ["casa", "gym"],
+    tipo: "fuerza",
+    series: 3,
+    repeticiones: "10",
+    pasos: [
+      "Manos un poco más abiertas que los hombros.",
+      "Cuerpo recto de la cabeza a los talones.",
+      "Baja hasta que el pecho casi toque el piso.",
+      "Empuja hasta estirar los brazos.",
+    ],
+    erroresComunes: ["Dejar caer la cadera", "Abrir demasiado los codos"],
+  },
+  {
+    id: "press-banca",
+    nombre: "Press de banca",
+    musculoPrincipal: "pecho",
+    musculosSecundarios: ["triceps", "hombros"],
+    lugares: ["gym"],
+    tipo: "fuerza",
+    series: 4,
+    repeticiones: "8",
+    pasos: [
+      "Acostado en el banco, pies firmes en el piso.",
+      "Toma la barra un poco más abierta que los hombros.",
+      "Baja la barra controlada hasta la parte media del pecho.",
+      "Empuja hacia arriba sin despegar la espalda del banco.",
+    ],
+    erroresComunes: [
+      "Rebotar la barra en el pecho",
+      "Levantar la cadera del banco",
+    ],
+  },
+  {
+    id: "elevacion-talones",
+    nombre: "Elevación de talones",
+    musculoPrincipal: "pantorrillas",
+    musculosSecundarios: [],
+    lugares: ["casa", "gym"],
+    tipo: "fuerza",
+    series: 3,
+    repeticiones: "15",
+    pasos: [
+      "De pie, con las puntas en el borde de un escalón.",
+      "Sube en puntas lo más alto que puedas.",
+      "Baja lento hasta estirar la pantorrilla.",
+    ],
+    erroresComunes: ["Hacerlo muy rápido", "Doblar las rodillas"],
+  },
+];
