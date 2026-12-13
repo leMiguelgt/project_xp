@@ -8,10 +8,26 @@ export const RANGOS = [
   { nombre: 'Diamante', xpMinimo: 3000, icono: '💎', color: '#3C87F7' },
 ];
 
+const NIVELES_POR_RANGO = 3;
+const XP_POR_NIVEL_DIAMANTE = 500; // de momento se le da un tamanio fijo a diamante, ya que es el ultimo
+
+export const NIVELES = RANGOS.flatMap((rango, i) => { // esto se junta en una lista de 15 elementos (5 rangos cada uno tiene 3 niveles)
+    const siguiente = RANGOS[i + 1];
+    const tamanio = siguiente
+        ? (siguiente.xpMinimo - rango.xpMinimo) / NIVELES_POR_RANGO
+        : XP_POR_NIVEL_DIAMANTE;
+
+    return [1, 2, 3].map((nivel) => ({ // crea los niveles de ese rango
+        ...rango, // se copea el nombre, icono y color y pone su nivel y su propio xpMinimo
+        nivel,
+        xpMinimo: rango.xpMinimo + tamanio * (nivel - 1),
+    }));
+})
+
 export function obtenerRango(xp: number) { 
     // se queda solo con los rangos donde xpMinimo sea menor o igual al xp, 
     // tambien regresa al ultimo de la lista
-    const alcanzados = RANGOS.filter((r) => r.xpMinimo <= xp);
+    const alcanzados = NIVELES.filter((r) => r.xpMinimo <= xp);
     return alcanzados[alcanzados.length - 1];
 }
 
@@ -19,7 +35,7 @@ export function obtenerRango(xp: number) {
 // al siguiente rango 
 export function obtenerProgreso(xp: number) { 
     const actual = obtenerRango(xp);
-    const siguiente = RANGOS.find((r) => r.xpMinimo > xp);
+    const siguiente = NIVELES.find((r) => r.xpMinimo > xp);
 
     // de momento si se llego al ultimo RANGOS, no hay siguiente barra para llenar
     if (!siguiente) {
