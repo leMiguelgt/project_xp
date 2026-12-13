@@ -23,7 +23,7 @@ export const styles = StyleSheet.create({
   barraFondo: {
     width: 250,
     height: 14,
-    backgroundColor: colores.blanco,
+    backgroundColor: colores.fondoBarra,
     borderRadius: 7,
     overflow: "hidden",
   },

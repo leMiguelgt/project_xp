@@ -38,7 +38,7 @@ export function obtenerRango(xp: number) {
   return alcanzados[alcanzados.length - 1];
 }
 
-// obtener el progreso del rango que se TimeRanges, asi tambien para saber cuanto hace falta para llegar
+// obtener el progreso del rango que se tiene, asi tambien para saber cuanto hace falta para llegar
 // al siguiente rango
 export function obtenerProgreso(xp: number) {
   const actual = obtenerRango(xp);
