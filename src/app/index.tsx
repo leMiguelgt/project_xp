@@ -11,7 +11,9 @@ export default function Index() {
     <View style={styles.container}>
       <View style={styles.filaRango}> 
         <Text style={styles.icono}>{rango.icono}</Text>
-        <Text style={[styles.rango, { color: rango.color }]}>{rango.nombre}</Text>
+        <Text style={[styles.rango, { color: rango.color }]}>
+          {rango.nombre} {rango.nivel}
+        </Text>
       </View>
       <Text>{xp} XP</Text>
       
@@ -24,10 +26,10 @@ export default function Index() {
           ]}
         />
       </View>
-      
+
       <Text style={styles.textoFaltan}>
         {progreso.siguiente
-          ? `Faltan ${progreso.faltan} XP para ${progreso.siguiente.nombre}`
+          ? `Faltan ${progreso.faltan} XP para ${progreso.siguiente.nombre} ${progreso.siguiente.nivel}`
           : "¡Rango máximo!"}
       </Text>
 
