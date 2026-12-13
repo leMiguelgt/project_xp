@@ -2,12 +2,13 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Alert, Pressable, ScrollView, Text, View } from "react-native";
 import { formatearTiempo, registrarEntrenamiento } from "@/lib/entrenamiento";
-import { RUTINAS, type Lugar } from "@/lib/rutinas";
+import { CATALOGO } from "@/lib/catalogo";
 import { styles } from "@/styles/entrenamiento";
 
 export default function Entrenamiento() {
-  const { lugar } = useLocalSearchParams<{ lugar: Lugar }>(); // lee los datos y se mandan a la pantalla neterior
-  const rutina = RUTINAS[lugar ?? "casa"];
+  const { ejercicios } = useLocalSearchParams<{ ejercicios: string }>();
+  const ids = ejercicios?.split(",") ?? [];
+  const lista = CATALOGO.filter((e) => ids.includes(e.id));
 
   const [inicio] = useState(() => Date.now()); // momento que empezo
   const [segundos, setSegundos] = useState(0);
@@ -32,10 +33,10 @@ export default function Entrenamiento() {
   return (
     <View style={styles.container}>
       <Text style={styles.timer}>{formatearTiempo(segundos)}</Text>
-      <Text style={styles.titulo}>{rutina.titulo}</Text>
+      <Text style={styles.titulo}>Tu entrenamiento</Text>
 
       <ScrollView style={styles.lista}>
-        {rutina.ejercicios.map(
+        {lista.map(
           // dibujar los entrenamientos en la view
           (ejercicio) => (
             <View key={ejercicio.nombre} style={styles.ejercicio}>
