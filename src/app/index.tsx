@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { obtenerRango, obtenerProgreso, XP_POR_ENTRENAMIENTO } from "@/lib/xp";
-import { styles } from "@/styles/inicio"
+import { styles } from "@/styles/inicio";
 
 export default function Index() {
   const [xp, setXp] = useState(0); // guarda la XP cada vez que se cambia y se dibuja
@@ -10,17 +10,17 @@ export default function Index() {
 
   return (
     <View style={styles.container}>
-      <View style={styles.filaRango}> 
+      <View style={styles.filaRango}>
         <Text style={styles.icono}>{rango.icono}</Text>
         <Text style={[styles.rango, { color: rango.color }]}>
           {rango.nombre} {rango.nivel ?? ""}
         </Text>
       </View>
       <Text>{xp} XP</Text>
-      
+
       {/* barra de progreso */}
-      <View style={styles.barraFondo}> 
-        <View 
+      <View style={styles.barraFondo}>
+        <View
           style={[
             styles.barraRelleno,
             { width: `${progreso.porcentaje}%`, backgroundColor: rango.color },
@@ -38,10 +38,8 @@ export default function Index() {
         style={styles.boton}
         onPress={() => setXp(xp + XP_POR_ENTRENAMIENTO)}
       >
-        <Text style={styles.textoBoton}>Registrar entrenamiento</Text>  
+        <Text style={styles.textoBoton}>Registrar entrenamiento</Text>
       </Pressable>
     </View>
   );
 }
-
-

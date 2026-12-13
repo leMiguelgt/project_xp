@@ -8,16 +8,16 @@ export const styles = StyleSheet.create({
     justifyContent: "center",
     gap: 12,
   },
-  rango: { fontSize: 32, fontWeight: "bold"},
+  rango: { fontSize: 32, fontWeight: "bold" },
   boton: {
     backgroundColor: colores.primario,
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 12,
   },
-  textoBoton: { color: "white", fontWeight: "bold"},
+  textoBoton: { color: "white", fontWeight: "bold" },
   // estilos del rango
-  filaRango: { flexDirection: "row", alignItems: "center", gap: 8},
+  filaRango: { flexDirection: "row", alignItems: "center", gap: 8 },
   icono: { fontSize: 36 },
   // estilos barra de progreso
   barraFondo: {
@@ -28,5 +28,5 @@ export const styles = StyleSheet.create({
     overflow: "hidden",
   },
   barraRelleno: { height: "100%", borderRadius: 7 },
-  textoFaltan: { color: colores.textoSecundario, fontSize: 14 },  
+  textoFaltan: { color: colores.textoSecundario, fontSize: 14 },
 });
