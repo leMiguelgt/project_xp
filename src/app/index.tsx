@@ -1,17 +1,42 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
+// OBTENER RANGO
 import { obtenerRango, obtenerProgreso, XP_POR_ENTRENAMIENTO } from "@/lib/xp";
-import { cargarXp, guardarXp } from "@/lib/almacenamiento";
+// CARGAR Y GUARDAR DATOS
+import {
+  cargarXp,
+  cargarFechas,
+  guardarXp,
+  guardarFechas,
+} from "@/lib/almacenamiento";
+// ESTILOS
 import { styles } from "@/styles/inicio";
+import { calcularRacha, fechaTexto, multiplicadorRacha } from "@/lib/racha";
 
 export default function Index() {
   const [xp, setXp] = useState(() => cargarXp()); // guarda la XP cada vez que se cambia y se dibuja, se ejecuta una vez al abrir la pantalla
   const rango = obtenerRango(xp); // se utiliza la funcion para saber en que rango se encuentra
   const progreso = obtenerProgreso(xp);
+  const [fechas, setFechas] = useState(() => cargarFechas());
+  const hoy = fechaTexto();
+  const entrenoHoy = fechas.includes(hoy);
+  const racha = calcularRacha(fechas);
+  const multiplicador = multiplicadorRacha(racha);
 
   function registrarEntrenamiento() {
+    if (entrenoHoy) return; // solo un entreno por dia
+
+    const nuevasFechas = [...fechas, hoy];
+    const nuevaRacha = calcularRacha(nuevasFechas);
+    const xpGanada = Math.round(
+      XP_POR_ENTRENAMIENTO * multiplicadorRacha(nuevaRacha),
+    );
     // suma y guarda el nuevo progreso
-    const nuevaXp = xp + XP_POR_ENTRENAMIENTO;
+    const nuevaXp = xp + xpGanada;
+
+    // guarda y pone las fechas de racha y experiencia
+    setFechas(nuevasFechas);
+    guardarFechas(nuevasFechas);
     setXp(nuevaXp);
     guardarXp(nuevaXp);
   }
