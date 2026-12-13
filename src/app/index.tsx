@@ -23,12 +23,13 @@ export default function Index() {
             { width: `${progreso.porcentaje}%`, backgroundColor: rango.color },
           ]}
         />
-        <Text style={styles.textoFaltan}>
-          {progreso.siguiente
-            ? `Faltan ${progreso.faltan} XP para ${progreso.siguiente.nombre}`
-            : "¡Rango máximo!"}
-        </Text>
       </View>
+      
+      <Text style={styles.textoFaltan}>
+        {progreso.siguiente
+          ? `Faltan ${progreso.faltan} XP para ${progreso.siguiente.nombre}`
+          : "¡Rango máximo!"}
+      </Text>
 
       <Pressable
         style={styles.boton}
