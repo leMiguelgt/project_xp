@@ -27,22 +27,7 @@ export default function Index() {
   );
 
   function preguntarEntrenamiento() {
-    Alert.alert("¿Listo para entrenar? 💪", "¿Dónde vas a entrenar hoy?", [
-      { text: "Más tarde", style: "cancel" },
-      {
-        text: "En casa",
-        onPress: () =>
-          router.push({
-            pathname: "/entrenamiento",
-            params: { lugar: "casa" },
-          }),
-      },
-      {
-        text: "En el gym",
-        onPress: () =>
-          router.push({ pathname: "/entrenamiento", params: { lugar: "gym" } }),
-      },
-    ]);
+    router.push("/configurar");
   }
 
   // SOLO PARA DEV
