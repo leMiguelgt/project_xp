@@ -15,3 +15,23 @@ export function obtenerRango(xp: number) {
     return alcanzados[alcanzados.length - 1];
 }
 
+// obtener el progreso del rango que se TimeRanges, asi tambien para saber cuanto hace falta para llegar
+// al siguiente rango 
+export function obtenerProgreso(xp: number) { 
+    const actual = obtenerRango(xp);
+    const siguiente = RANGOS.find((r) => r.xpMinimo > xp);
+
+    // de momento si se llego al ultimo RANGOS, no hay siguiente barra para llenar
+    if (!siguiente) {
+        return { siguiente: undefined, porcentaje: 100, faltan: 0};
+    }
+
+    const tramo = siguiente.xpMinimo - actual.xpMinimo
+    const avance = xp - actual.xpMinimo;
+
+    return {
+        siguiente,
+        porcentaje: (avance / tramo) * 100,
+        faltan: siguiente.xpMinimo - xp,
+    }
+}
