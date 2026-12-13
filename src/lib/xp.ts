@@ -6,23 +6,29 @@ export const RANGOS = [
   { nombre: 'Oro',      xpMinimo: 900,  icono: '🥇', color: '#E6B800' },
   { nombre: 'Platino',  xpMinimo: 1800, icono: '💠', color: '#4FB3BF' },
   { nombre: 'Diamante', xpMinimo: 3000, icono: '💎', color: '#3C87F7' },
+  { nombre: 'Inquebrantable', xpMinimo: 4500, icono: '🔥', color: '#E5484D' },
 ];
 
 const NIVELES_POR_RANGO = 3;
-const XP_POR_NIVEL_DIAMANTE = 500; // de momento se le da un tamanio fijo a diamante, ya que es el ultimo
 
-export const NIVELES = RANGOS.flatMap((rango, i) => { // esto se junta en una lista de 15 elementos (5 rangos cada uno tiene 3 niveles)
-    const siguiente = RANGOS[i + 1];
-    const tamanio = siguiente
-        ? (siguiente.xpMinimo - rango.xpMinimo) / NIVELES_POR_RANGO
-        : XP_POR_NIVEL_DIAMANTE;
+type Nivel = (typeof RANGOS)[number] & { nivel?: number }; // el nivel es un rango + el numero del nivel pero el rango final no tiene niveles
 
-    return [1, 2, 3].map((nivel) => ({ // crea los niveles de ese rango
-        ...rango, // se copea el nombre, icono y color y pone su nivel y su propio xpMinimo
-        nivel,
-        xpMinimo: rango.xpMinimo + tamanio * (nivel - 1),
-    }));
-})
+export const NIVELES: Nivel[] = RANGOS.flatMap((rango, i): Nivel[] => { // el Nivel[] agrega la lista de los rangos que tienen nivel (los 5 primeros)
+  const siguiente = RANGOS[i + 1];
+
+  // El rango final no tiene niveles: es uno solo
+  if (!siguiente) {
+    return [{ ...rango, nivel: undefined }];
+  }
+
+  const tamanio = (siguiente.xpMinimo - rango.xpMinimo) / NIVELES_POR_RANGO;
+
+  return [1, 2, 3].map((nivel) => ({
+    ...rango,
+    nivel,
+    xpMinimo: rango.xpMinimo + tamanio * (nivel - 1),
+  }));
+});
 
 export function obtenerRango(xp: number) { 
     // se queda solo con los rangos donde xpMinimo sea menor o igual al xp, 
