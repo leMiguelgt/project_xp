@@ -50,6 +50,10 @@ export default function Index() {
         </Text>
       </View>
       <Text>{xp} XP</Text>
+      <Text>
+        🔥 Racha: {racha} {racha === 1 ? "día" : "días"} · x
+        {multiplicador.toFixed(1)}
+      </Text>
 
       {/* barra de progreso */}
       <View style={styles.barraFondo}>
@@ -67,8 +71,14 @@ export default function Index() {
           : "¡Rango máximo!"}
       </Text>
 
-      <Pressable style={styles.boton} onPress={registrarEntrenamiento}>
-        <Text style={styles.textoBoton}>Registrar entrenamiento</Text>
+      <Pressable
+        style={[styles.boton, entrenoHoy && styles.botonDesactivado]}
+        onPress={registrarEntrenamiento}
+        disabled={entrenoHoy}
+      >
+        <Text style={styles.textoBoton}>
+          {entrenoHoy ? "¡Ya entrenaste hoy! 💪" : "Registrar entrenamiento"}
+        </Text>
       </Pressable>
     </View>
   );
