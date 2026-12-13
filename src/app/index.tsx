@@ -3,7 +3,7 @@ import { useState, useCallback } from "react";
 import { Pressable, Text, View, Alert } from "react-native";
 // OBTENER RANGO
 import { obtenerRango, obtenerProgreso } from "@/lib/xp";
-import { cargarXp, cargarFechas } from "@/lib/almacenamiento";
+import { cargarXp, cargarFechas, borrarProgreso } from "@/lib/almacenamiento";
 import { fechaTexto, calcularRacha, multiplicadorRacha } from "@/lib/racha";
 // ESTILOS
 import { styles } from "@/styles/inicio";
@@ -45,6 +45,13 @@ export default function Index() {
     ]);
   }
 
+  // SOLO PARA DEV
+  function reiniciarDatos() {
+    borrarProgreso();
+    setXp(0);
+    setFechas([]);
+  }
+
   return (
     <View style={styles.container}>
       <View style={styles.filaRango}>
@@ -84,6 +91,14 @@ export default function Index() {
           {entrenoHoy ? "¡Ya entrenaste hoy! 💪" : "Registrar entrenamiento"}
         </Text>
       </Pressable>
+
+      {__DEV__ && ( // variable de expo, para que aparezca solo en pruebas
+        <Pressable onPress={reiniciarDatos}>
+          <Text style={styles.textoFaltan}>
+            🧪 Reiniciar datos (solo pruebas)
+          </Text>
+        </Pressable>
+      )}
     </View>
   );
 }

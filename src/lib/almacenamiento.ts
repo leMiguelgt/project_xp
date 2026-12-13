@@ -27,3 +27,8 @@ export function guardarFechas(fechas: string[]) {
   // la lista de datos se guarda en texto con el stringify
   Storage.setItemSync(LLAVE_FECHAS, JSON.stringify(fechas));
 }
+
+// SOLO PARA DEV
+export function borrarProgreso() {
+  Storage.clearSync();
+}
