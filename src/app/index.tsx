@@ -1,12 +1,20 @@
 import { useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { obtenerRango, obtenerProgreso, XP_POR_ENTRENAMIENTO } from "@/lib/xp";
+import { cargarXp, guardarXp } from "@/lib/almacenamiento";
 import { styles } from "@/styles/inicio";
 
 export default function Index() {
-  const [xp, setXp] = useState(0); // guarda la XP cada vez que se cambia y se dibuja
+  const [xp, setXp] = useState(() => cargarXp()); // guarda la XP cada vez que se cambia y se dibuja, se ejecuta una vez al abrir la pantalla
   const rango = obtenerRango(xp); // se utiliza la funcion para saber en que rango se encuentra
   const progreso = obtenerProgreso(xp);
+
+  function registrarEntrenamiento() {
+    // suma y guarda el nuevo progreso
+    const nuevaXp = xp + XP_POR_ENTRENAMIENTO;
+    setXp(nuevaXp);
+    guardarXp(nuevaXp);
+  }
 
   return (
     <View style={styles.container}>
@@ -34,10 +42,7 @@ export default function Index() {
           : "¡Rango máximo!"}
       </Text>
 
-      <Pressable
-        style={styles.boton}
-        onPress={() => setXp(xp + XP_POR_ENTRENAMIENTO)}
-      >
+      <Pressable style={styles.boton} onPress={registrarEntrenamiento}>
         <Text style={styles.textoBoton}>Registrar entrenamiento</Text>
       </Pressable>
     </View>
