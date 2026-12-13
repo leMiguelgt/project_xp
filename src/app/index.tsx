@@ -1,17 +1,12 @@
-import { useState } from "react";
-import { Pressable, Text, View } from "react-native";
+import { router, useFocusEffect } from "expo-router";
+import { useState, useCallback } from "react";
+import { Pressable, Text, View, Alert } from "react-native";
 // OBTENER RANGO
-import { obtenerRango, obtenerProgreso, XP_POR_ENTRENAMIENTO } from "@/lib/xp";
-// CARGAR Y GUARDAR DATOS
-import {
-  cargarXp,
-  cargarFechas,
-  guardarXp,
-  guardarFechas,
-} from "@/lib/almacenamiento";
+import { obtenerRango, obtenerProgreso } from "@/lib/xp";
+import { cargarXp, cargarFechas } from "@/lib/almacenamiento";
+import { fechaTexto, calcularRacha, multiplicadorRacha } from "@/lib/racha";
 // ESTILOS
 import { styles } from "@/styles/inicio";
-import { calcularRacha, fechaTexto, multiplicadorRacha } from "@/lib/racha";
 
 export default function Index() {
   const [xp, setXp] = useState(() => cargarXp()); // guarda la XP cada vez que se cambia y se dibuja, se ejecuta una vez al abrir la pantalla
@@ -23,22 +18,31 @@ export default function Index() {
   const racha = calcularRacha(fechas);
   const multiplicador = multiplicadorRacha(racha);
 
-  function registrarEntrenamiento() {
-    if (entrenoHoy) return; // solo un entreno por dia
+  // cada vez que se regresa a esta pantalla se vuelve a leer la xp y fechas guardadas
+  useFocusEffect(
+    useCallback(() => {
+      setXp(cargarXp());
+      setFechas(cargarFechas());
+    }, []),
+  );
 
-    const nuevasFechas = [...fechas, hoy];
-    const nuevaRacha = calcularRacha(nuevasFechas);
-    const xpGanada = Math.round(
-      XP_POR_ENTRENAMIENTO * multiplicadorRacha(nuevaRacha),
-    );
-    // suma y guarda el nuevo progreso
-    const nuevaXp = xp + xpGanada;
-
-    // guarda y pone las fechas de racha y experiencia
-    setFechas(nuevasFechas);
-    guardarFechas(nuevasFechas);
-    setXp(nuevaXp);
-    guardarXp(nuevaXp);
+  function preguntarEntrenamiento() {
+    Alert.alert("¿Listo para entrenar? 💪", "¿Dónde vas a entrenar hoy?", [
+      { text: "Más tarde", style: "cancel" },
+      {
+        text: "En casa",
+        onPress: () =>
+          router.push({
+            pathname: "/entrenamiento",
+            params: { lugar: "casa" },
+          }),
+      },
+      {
+        text: "En el gym",
+        onPress: () =>
+          router.push({ pathname: "/entrenamiento", params: { lugar: "gym" } }),
+      },
+    ]);
   }
 
   return (
@@ -73,7 +77,7 @@ export default function Index() {
 
       <Pressable
         style={[styles.boton, entrenoHoy && styles.botonDesactivado]}
-        onPress={registrarEntrenamiento}
+        onPress={preguntarEntrenamiento}
         disabled={entrenoHoy}
       >
         <Text style={styles.textoBoton}>
