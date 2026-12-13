@@ -29,4 +29,5 @@ export const styles = StyleSheet.create({
   },
   barraRelleno: { height: "100%", borderRadius: 7 },
   textoFaltan: { color: colores.textoSecundario, fontSize: 14 },
+  botonDesactivado: { backgroundColor: colores.textoSecundario },
 });
