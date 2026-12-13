@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { Pressable, Text, View, StyleSheet } from "react-native";
-import { obtenerRango, XP_POR_ENTRENAMIENTO } from "@/lib/xp";
+import { obtenerRango, obtenerProgreso, XP_POR_ENTRENAMIENTO } from "@/lib/xp";
 
 export default function Index() {
   const [xp, setXp] = useState(0); // guarda la XP cada vez que se cambia y se dibuja
   const rango = obtenerRango(xp); // se utiliza la funcion para saber en que rango se encuentra
+  const progreso = obtenerProgreso(xp);
 
   return (
     <View style={styles.container}>
@@ -13,6 +14,21 @@ export default function Index() {
         <Text style={[styles.rango, { color: rango.color }]}>{rango.nombre}</Text>
       </View>
       <Text>{xp} XP</Text>
+      
+      {/* barra de progreso */}
+      <View style={styles.barraFondo}> 
+        <View 
+          style={[
+            styles.barraRelleno,
+            { width: `${progreso.porcentaje}%`, backgroundColor: rango.color },
+          ]}
+        />
+        <Text style={styles.textoFaltan}>
+          {progreso.siguiente
+            ? `Faltan ${progreso.faltan} XP para ${progreso.siguiente.nombre}`
+            : "¡Rango máximo!"}
+        </Text>
+      </View>
 
       <Pressable
         style={styles.boton}
@@ -39,6 +55,17 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   textoBoton: { color: "white", fontWeight: "bold"},
+  // estilos del rango
   filaRango: { flexDirection: "row", alignItems: "center", gap: 8},
   icono: { fontSize: 36 },
+  // estilos barra de progreso
+  barraFondo: {
+    width: 250,
+    height: 14,
+    backgroundColor: "#E0E1E6",
+    borderRadius: 7,
+    overflow: "hidden",
+  },
+  barraRelleno: { height: "100%", borderRadius: 7 },
+  textoFaltan: { color: "#60646C", fontSize: 14 },  
 });
